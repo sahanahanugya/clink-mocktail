@@ -88,7 +88,7 @@ export default function Interest() {
       };
 
       const response = await fetch(
-        "https://clinkmocktails.app.n8n.cloud/webhook/Replit",
+        "https://clinkmocktails.app.n8n.cloud/webhook-test/Replit",
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
