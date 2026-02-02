@@ -86,17 +86,20 @@ export default function Interest() {
         ...data,
         timestamp: new Date().toISOString(),
       };
-      
-      const response = await fetch("https://clinkmocktails.app.n8n.cloud/webhook/Replit", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-      
+
+      const response = await fetch(
+        "https://clinkmocktails.app.n8n.cloud/webhook-test/Replit",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        },
+      );
+
       if (!response.ok) {
         throw new Error("Failed to submit form");
       }
-      
+
       return response.json().catch(() => ({}));
     },
     onSuccess: () => {
@@ -129,7 +132,9 @@ export default function Interest() {
             <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
               <CheckCircle2 className="w-10 h-10 text-green-600" />
             </div>
-            <h1 className="text-3xl md:text-4xl font-black mb-4">Thanks for your interest!</h1>
+            <h1 className="text-3xl md:text-4xl font-black mb-4">
+              Thanks for your interest!
+            </h1>
             <p className="text-lg text-muted-foreground mb-8">
               We'll reach out soon with early access and updates.
             </p>
@@ -151,9 +156,9 @@ export default function Interest() {
       {/* Header with Hero Image */}
       <header className="relative py-20 md:py-28 overflow-hidden">
         <div className="absolute inset-0">
-          <img 
-            src="/images/hero-cafe-made.png" 
-            alt="CLINK Mocktails" 
+          <img
+            src="/images/hero-cafe-made.png"
+            alt="CLINK Mocktails"
             className="w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/60" />
@@ -171,7 +176,8 @@ export default function Interest() {
               Join the <span className="text-yellow-300">CLINK</span> List
             </h1>
             <p className="text-white/90 max-w-lg mx-auto text-lg">
-              Be the first to know when we launch. Fill out the form below and we'll keep you updated.
+              Be the first to know when we launch. Fill out the form below and
+              we'll keep you updated.
             </p>
           </motion.div>
         </div>
@@ -187,11 +193,16 @@ export default function Interest() {
             className="bg-white rounded-3xl p-8 md:p-10 shadow-lg border border-gray-100"
           >
             <Form {...form}>
-              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+              <form
+                onSubmit={form.handleSubmit(onSubmit)}
+                className="space-y-6"
+              >
                 {/* Basic Info */}
                 <div className="space-y-4">
-                  <h3 className="text-lg font-bold text-foreground">Basic Information</h3>
-                  
+                  <h3 className="text-lg font-bold text-foreground">
+                    Basic Information
+                  </h3>
+
                   <FormField
                     control={form.control}
                     name="name"
@@ -199,10 +210,10 @@ export default function Interest() {
                       <FormItem>
                         <FormLabel>Name *</FormLabel>
                         <FormControl>
-                          <Input 
+                          <Input
                             data-testid="input-name"
-                            placeholder="Your name" 
-                            {...field} 
+                            placeholder="Your name"
+                            {...field}
                           />
                         </FormControl>
                         <FormMessage />
@@ -217,11 +228,11 @@ export default function Interest() {
                       <FormItem>
                         <FormLabel>Email *</FormLabel>
                         <FormControl>
-                          <Input 
+                          <Input
                             data-testid="input-email"
-                            type="email" 
-                            placeholder="you@example.com" 
-                            {...field} 
+                            type="email"
+                            placeholder="you@example.com"
+                            {...field}
                           />
                         </FormControl>
                         <FormMessage />
@@ -236,11 +247,11 @@ export default function Interest() {
                       <FormItem>
                         <FormLabel>Phone *</FormLabel>
                         <FormControl>
-                          <Input 
+                          <Input
                             data-testid="input-phone"
-                            type="tel" 
-                            placeholder="+91 98765 43210" 
-                            {...field} 
+                            type="tel"
+                            placeholder="+91 98765 43210"
+                            {...field}
                           />
                         </FormControl>
                         <FormMessage />
@@ -251,14 +262,18 @@ export default function Interest() {
 
                 {/* Purchase Intent */}
                 <div className="space-y-4 pt-4 border-t">
-                  <h3 className="text-lg font-bold text-foreground">Purchase Intent</h3>
+                  <h3 className="text-lg font-bold text-foreground">
+                    Purchase Intent
+                  </h3>
 
                   <FormField
                     control={form.control}
                     name="skuInterest"
                     render={() => (
                       <FormItem>
-                        <FormLabel>SKU Interest * (select all that apply)</FormLabel>
+                        <FormLabel>
+                          SKU Interest * (select all that apply)
+                        </FormLabel>
                         <div className="grid grid-cols-2 gap-3 mt-2">
                           {SKU_OPTIONS.map((option) => (
                             <FormField
@@ -274,7 +289,9 @@ export default function Interest() {
                                       onCheckedChange={(checked) => {
                                         const newValue = checked
                                           ? [...field.value, option.id]
-                                          : field.value?.filter((v) => v !== option.id);
+                                          : field.value?.filter(
+                                              (v) => v !== option.id,
+                                            );
                                         field.onChange(newValue);
                                       }}
                                     />
@@ -299,7 +316,10 @@ export default function Interest() {
                       render={({ field }) => (
                         <FormItem>
                           <FormLabel>Quantity *</FormLabel>
-                          <Select onValueChange={field.onChange} defaultValue={field.value}>
+                          <Select
+                            onValueChange={field.onChange}
+                            defaultValue={field.value}
+                          >
                             <FormControl>
                               <SelectTrigger data-testid="select-quantity">
                                 <SelectValue placeholder="Select quantity" />
@@ -323,15 +343,22 @@ export default function Interest() {
                       render={({ field }) => (
                         <FormItem>
                           <FormLabel>Budget Range *</FormLabel>
-                          <Select onValueChange={field.onChange} defaultValue={field.value}>
+                          <Select
+                            onValueChange={field.onChange}
+                            defaultValue={field.value}
+                          >
                             <FormControl>
                               <SelectTrigger data-testid="select-budget">
                                 <SelectValue placeholder="Select budget" />
                               </SelectTrigger>
                             </FormControl>
                             <SelectContent>
-                              <SelectItem value="80-100">&#8377;80-100</SelectItem>
-                              <SelectItem value="100-120">&#8377;100-120</SelectItem>
+                              <SelectItem value="80-100">
+                                &#8377;80-100
+                              </SelectItem>
+                              <SelectItem value="100-120">
+                                &#8377;100-120
+                              </SelectItem>
                               <SelectItem value="120+">&#8377;120+</SelectItem>
                             </SelectContent>
                           </Select>
@@ -348,17 +375,28 @@ export default function Interest() {
                       render={({ field }) => (
                         <FormItem>
                           <FormLabel>Timeline *</FormLabel>
-                          <Select onValueChange={field.onChange} defaultValue={field.value}>
+                          <Select
+                            onValueChange={field.onChange}
+                            defaultValue={field.value}
+                          >
                             <FormControl>
                               <SelectTrigger data-testid="select-timeline">
                                 <SelectValue placeholder="Select timeline" />
                               </SelectTrigger>
                             </FormControl>
                             <SelectContent>
-                              <SelectItem value="immediately">Immediately</SelectItem>
-                              <SelectItem value="1-week">Within 1 week</SelectItem>
-                              <SelectItem value="1-month">Within 1 month</SelectItem>
-                              <SelectItem value="exploring">Just exploring</SelectItem>
+                              <SelectItem value="immediately">
+                                Immediately
+                              </SelectItem>
+                              <SelectItem value="1-week">
+                                Within 1 week
+                              </SelectItem>
+                              <SelectItem value="1-month">
+                                Within 1 month
+                              </SelectItem>
+                              <SelectItem value="exploring">
+                                Just exploring
+                              </SelectItem>
                             </SelectContent>
                           </Select>
                           <FormMessage />
@@ -373,10 +411,10 @@ export default function Interest() {
                         <FormItem>
                           <FormLabel>Location *</FormLabel>
                           <FormControl>
-                            <Input 
+                            <Input
                               data-testid="input-location"
-                              placeholder="City, State" 
-                              {...field} 
+                              placeholder="City, State"
+                              {...field}
                             />
                           </FormControl>
                           <FormMessage />
@@ -392,11 +430,11 @@ export default function Interest() {
                       <FormItem>
                         <FormLabel>Key Requirements (optional)</FormLabel>
                         <FormControl>
-                          <Textarea 
+                          <Textarea
                             data-testid="textarea-requirements"
                             placeholder="Any specific requirements or preferences..."
                             className="resize-none"
-                            {...field} 
+                            {...field}
                           />
                         </FormControl>
                         <FormMessage />
@@ -425,7 +463,9 @@ export default function Interest() {
                                       onCheckedChange={(checked) => {
                                         const newValue = checked
                                           ? [...(field.value || []), option.id]
-                                          : field.value?.filter((v) => v !== option.id);
+                                          : field.value?.filter(
+                                              (v) => v !== option.id,
+                                            );
                                         field.onChange(newValue);
                                       }}
                                     />
@@ -444,8 +484,8 @@ export default function Interest() {
                   />
                 </div>
 
-                <Button 
-                  type="submit" 
+                <Button
+                  type="submit"
                   size="lg"
                   className="w-full rounded-full text-lg py-6"
                   disabled={mutation.isPending}
@@ -472,12 +512,28 @@ export default function Interest() {
           <div className="flex flex-col md:flex-row justify-between items-center gap-6">
             <div className="text-3xl font-black tracking-tight">CLINK</div>
             <nav className="flex gap-6">
-              <Link href="/" className="text-white/80 hover:text-white transition-colors font-semibold text-sm">Home</Link>
-              <Link href="/offer" className="text-white/80 hover:text-white transition-colors font-semibold text-sm">Our Offer</Link>
-              <Link href="/interest" className="text-white/80 hover:text-white transition-colors font-semibold text-sm">Register Interest</Link>
+              <Link
+                href="/"
+                className="text-white/80 hover:text-white transition-colors font-semibold text-sm"
+              >
+                Home
+              </Link>
+              <Link
+                href="/offer"
+                className="text-white/80 hover:text-white transition-colors font-semibold text-sm"
+              >
+                Our Offer
+              </Link>
+              <Link
+                href="/interest"
+                className="text-white/80 hover:text-white transition-colors font-semibold text-sm"
+              >
+                Register Interest
+              </Link>
             </nav>
             <div className="text-sm text-white/60">
-              &#169; {new Date().getFullYear()} Clink Mocktails. All rights reserved.
+              &#169; {new Date().getFullYear()} Clink Mocktails. All rights
+              reserved.
             </div>
           </div>
         </div>
