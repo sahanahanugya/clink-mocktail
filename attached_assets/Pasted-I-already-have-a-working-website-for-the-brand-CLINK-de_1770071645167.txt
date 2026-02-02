@@ -1,0 +1,62 @@
+I already have a working website for the brand “CLINK” deployed on Replit.
+
+IMPORTANT CONSTRAINTS (DO NOT BREAK THESE):
+- DO NOT change the lead generation form in any way.
+- DO NOT modify form fields, input names, validation, submit logic, or webhook URL.
+- DO NOT change any JavaScript related to form submission or n8n integration.
+- The form HTML and JS must remain EXACTLY the same.
+- Only visual / layout / styling changes are allowed.
+
+GOAL:
+Redesign the website UI to be bright, vibrant, and modern (similar energy to premium beverage brands),
+while keeping all functionality unchanged.
+
+PAGES (must remain exactly 3):
+1. Home page
+2. Offer / Product page
+3. Interest page (contains the lead generation form — untouched)
+
+DESIGN REQUIREMENTS:
+- Bright, vibrant color palette (coral, citrus yellow, mint, teal, or similar)
+- White base with strong accent colors
+- Premium but playful feel (youthful, celebratory)
+- Large hero section with imagery
+- Smooth spacing, rounded cards, soft shadows
+- Modern typography (Google font like Poppins or Inter)
+- Mobile-first and responsive
+
+IMAGES:
+- I already have images available.
+- Use images from an existing `/images` or `/public/images` folder.
+- If images are missing, use lightweight placeholders WITHOUT adding new dependencies.
+- Do NOT change image filenames or paths if they already exist.
+
+WHAT YOU ARE ALLOWED TO CHANGE:
+- HTML structure around content (sections, divs, layout)
+- CSS (colors, fonts, spacing, grid, responsiveness)
+- Non-functional UI elements (headings, containers, cards)
+- Header, footer, navigation styling
+- Hero sections and content layout
+
+WHAT YOU ARE NOT ALLOWED TO CHANGE:
+- Form HTML markup
+- Form field names
+- Form JavaScript
+- Webhook integration
+- n8n-related logic
+- Page routing / URLs
+
+TECH CONSTRAINTS (LOW CREDIT):
+- Use only HTML, CSS, and minimal vanilla JS
+- No frameworks (no React, no Tailwind, no Bootstrap)
+- No new backend logic
+- No heavy libraries or animations
+- No restructuring of files unless required for styling
+
+OUTPUT EXPECTATION:
+- Apply a visual redesign across all 3 pages
+- Keep the form working exactly as it is
+- Ensure the site still deploys correctly on Replit
+- Make changes in one pass without asking follow-up questions
+
+Proceed with only the allowed changes and keep everything else intact.

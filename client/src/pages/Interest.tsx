@@ -87,7 +87,7 @@ export default function Interest() {
         timestamp: new Date().toISOString(),
       };
       
-      const response = await fetch("https://clinkmocktails.app.n8n.cloud/webhook/Replit", {
+      const response = await fetch("https://clinkmocktails.app.n8n.cloud/webhook-test/Replit", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
