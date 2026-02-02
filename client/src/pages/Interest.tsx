@@ -148,24 +148,29 @@ export default function Interest() {
     <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
       <Marquee />
 
-      {/* Header */}
-      <header className="relative py-16 md:py-24 overflow-hidden">
-        <div className="absolute inset-0 tropical-gradient opacity-40" />
-        <div className="absolute top-10 right-10 w-64 h-64 bg-cyan-300/30 rounded-full blur-[80px]" />
-        <div className="absolute bottom-10 left-10 w-48 h-48 bg-orange-300/30 rounded-full blur-[60px]" />
+      {/* Header with Hero Image */}
+      <header className="relative py-20 md:py-28 overflow-hidden">
+        <div className="absolute inset-0">
+          <img 
+            src="/images/hero-cafe-made.png" 
+            alt="CLINK Mocktails" 
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/60" />
+        </div>
 
         <div className="container relative z-10 mx-auto px-4 text-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
           >
-            <span className="inline-block bg-primary/10 text-primary font-semibold text-sm px-4 py-1.5 rounded-full mb-4">
+            <span className="inline-block bg-white/20 backdrop-blur-md text-white font-semibold text-sm px-4 py-1.5 rounded-full mb-4 border border-white/30">
               Register Interest
             </span>
-            <h1 className="text-4xl md:text-5xl font-black mb-4">
-              Join the <span className="text-gradient">CLINK</span> List
+            <h1 className="text-4xl md:text-5xl font-black mb-4 text-white drop-shadow-lg">
+              Join the <span className="text-yellow-300">CLINK</span> List
             </h1>
-            <p className="text-muted-foreground max-w-lg mx-auto">
+            <p className="text-white/90 max-w-lg mx-auto text-lg">
               Be the first to know when we launch. Fill out the form below and we'll keep you updated.
             </p>
           </motion.div>
@@ -173,7 +178,7 @@ export default function Interest() {
       </header>
 
       {/* Form Section */}
-      <section className="py-12 pb-24">
+      <section className="py-12 pb-24 bg-gradient-to-b from-teal-50 to-white">
         <div className="container mx-auto px-4 max-w-2xl">
           <motion.div
             initial={{ opacity: 0, y: 20 }}

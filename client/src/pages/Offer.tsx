@@ -3,13 +3,6 @@ import { Link } from "wouter";
 import { motion } from "framer-motion";
 import { PartyPopper, Moon, Users, Gift, Sparkles, Leaf, Droplets, Recycle } from "lucide-react";
 
-const FLAVOR_IMAGES = [
-  "/images/pina-colada.png",
-  "/images/virgin-mojito.png",
-  "/images/blue-lagoon.png",
-  "/images/watermelon-fizz.png"
-];
-
 const USE_CASES = [
   { icon: PartyPopper, title: "House Parties", description: "Impress guests with bar-quality drinks" },
   { icon: Moon, title: "Weekday Wind-downs", description: "Relax without the alcohol" },
@@ -29,54 +22,115 @@ export default function Offer() {
     <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
       <Marquee />
 
-      {/* Hero */}
-      <header className="relative py-20 md:py-32 overflow-hidden">
-        <div className="absolute inset-0 tropical-gradient opacity-50" />
-        <div className="absolute top-10 right-10 w-80 h-80 bg-cyan-300/30 rounded-full blur-[100px]" />
-        <div className="absolute bottom-10 left-10 w-64 h-64 bg-orange-300/30 rounded-full blur-[80px]" />
+      {/* Hero with Friends Image */}
+      <header className="relative min-h-[70vh] flex items-center overflow-hidden">
+        <div className="absolute inset-0">
+          <img 
+            src="/images/hero-friends.png" 
+            alt="Friends enjoying CLINK" 
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-transparent" />
+        </div>
 
-        <div className="container relative z-10 mx-auto px-4">
+        <div className="container relative z-10 mx-auto px-4 py-20">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, x: -30 }}
+            animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8 }}
-            className="text-center max-w-3xl mx-auto"
+            className="max-w-xl"
           >
-            <span className="inline-block bg-primary/10 text-primary font-semibold text-sm px-4 py-1.5 rounded-full mb-6">
+            <span className="inline-block bg-white/20 backdrop-blur-md text-white font-semibold text-sm px-4 py-1.5 rounded-full mb-6 border border-white/30">
               Our Offer
             </span>
-            <h1 className="text-4xl md:text-6xl font-black mb-6">
-              Ready-to-drink mocktails in <span className="text-gradient">250ml cans</span>
+            <h1 className="text-4xl md:text-6xl font-black mb-6 text-white drop-shadow-lg">
+              Ready-to-drink mocktails in <span className="text-yellow-300">250ml cans</span>
             </h1>
-            <p className="text-lg md:text-xl text-muted-foreground mb-10">
+            <p className="text-lg md:text-xl text-white/90 mb-8">
               Premium bar-quality mocktails that are ready when you are. Just chill, pour, and celebrate any moment.
             </p>
-          </motion.div>
-
-          {/* Can Display */}
-          <motion.div 
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.4, duration: 0.6 }}
-            className="flex justify-center gap-6 md:gap-10 mt-8"
-          >
-            {FLAVOR_IMAGES.map((img, i) => (
-              <motion.img 
-                key={i}
-                src={img}
-                alt={`CLINK Mocktail ${i + 1}`}
-                className="w-24 h-24 md:w-40 md:h-40 object-contain can-shadow"
-                initial={{ y: 20, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                transition={{ delay: 0.5 + i * 0.1 }}
-              />
-            ))}
+            <Link href="/interest">
+              <button className="px-8 py-4 bg-gradient-to-r from-coral-500 to-orange-500 text-white text-lg font-bold rounded-full hover:from-coral-600 hover:to-orange-600 transition-all shadow-xl">
+                Get Early Access
+              </button>
+            </Link>
           </motion.div>
         </div>
       </header>
 
+      {/* Featured Product - Blue Lagoon */}
+      <section className="py-16 bg-gradient-to-b from-cyan-50 to-white">
+        <div className="container mx-auto px-4">
+          <div className="grid md:grid-cols-2 gap-12 items-center">
+            <motion.div
+              initial={{ opacity: 0, x: -20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+            >
+              <img 
+                src="/images/blue-lagoon-beach.png" 
+                alt="Blue Lagoon" 
+                className="rounded-3xl shadow-2xl w-full max-w-md mx-auto"
+              />
+            </motion.div>
+            <motion.div
+              initial={{ opacity: 0, x: 20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              className="text-center md:text-left"
+            >
+              <span className="text-cyan-600 font-semibold text-sm uppercase tracking-wider">Featured Flavor</span>
+              <h2 className="text-4xl md:text-5xl font-black mt-2 mb-4">Blue Lagoon</h2>
+              <p className="text-lg text-muted-foreground mb-6">
+                A refreshing tropical blend that transports you to paradise. Bar quality, zero proof, made in India.
+              </p>
+              <div className="flex flex-wrap gap-3 justify-center md:justify-start">
+                <span className="bg-cyan-100 text-cyan-700 px-4 py-2 rounded-full text-sm font-semibold">0% Alcohol</span>
+                <span className="bg-green-100 text-green-700 px-4 py-2 rounded-full text-sm font-semibold">Low Sugar</span>
+                <span className="bg-orange-100 text-orange-700 px-4 py-2 rounded-full text-sm font-semibold">250ml</span>
+              </div>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* More Flavors Gallery */}
+      <section className="py-16 bg-white">
+        <div className="container mx-auto px-4">
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-center mb-12"
+          >
+            <h2 className="text-3xl md:text-4xl font-black mb-4">More Delicious Flavors</h2>
+            <p className="text-muted-foreground">Every sip is a celebration</p>
+          </motion.div>
+          
+          <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+            <motion.div 
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="rounded-2xl overflow-hidden shadow-lg"
+            >
+              <img src="/images/spiced-ginger.png" alt="Spiced Ginger" className="w-full h-auto" />
+            </motion.div>
+            <motion.div 
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.1 }}
+              className="rounded-2xl overflow-hidden shadow-lg"
+            >
+              <img src="/images/berry-pina.png" alt="Berry & Pina Colada" className="w-full h-auto" />
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
       {/* Use Cases */}
-      <section className="py-20 bg-white/50">
+      <section className="py-20 bg-gradient-to-b from-orange-50 to-white">
         <div className="container mx-auto px-4">
           <motion.div 
             initial={{ opacity: 0, y: 20 }}

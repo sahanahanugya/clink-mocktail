@@ -3,50 +3,41 @@ import { Link } from "wouter";
 import { motion } from "framer-motion";
 import { Sparkles, Wine, Leaf, Clock, PartyPopper } from "lucide-react";
 
-const FLAVOR_IMAGES = [
-  "/images/pina-colada.png",
-  "/images/virgin-mojito.png",
-  "/images/blue-lagoon.png",
-  "/images/watermelon-fizz.png"
-];
-
 export default function Home() {
   return (
     <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
       <Marquee />
 
-      {/* Hero Section */}
-      <header className="relative min-h-[90vh] flex flex-col items-center justify-center overflow-hidden">
-        <div className="absolute inset-0 tropical-gradient opacity-60" />
-        <div className="absolute top-20 left-10 w-72 h-72 bg-yellow-300/30 rounded-full blur-[80px]" />
-        <div className="absolute bottom-20 right-10 w-96 h-96 bg-cyan-300/30 rounded-full blur-[100px]" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-orange-300/20 rounded-full blur-[120px]" />
+      {/* Hero Section with Full Image */}
+      <header className="relative min-h-[85vh] flex flex-col items-center justify-center overflow-hidden">
+        <div className="absolute inset-0">
+          <img 
+            src="/images/hero-party-starter.png" 
+            alt="CLINK Party Starter" 
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
+        </div>
 
-        <div className="container relative z-10 px-4 text-center">
+        <div className="container relative z-10 px-4 text-center mt-20">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
           >
-            <div className="inline-flex items-center gap-2 bg-white/80 backdrop-blur-sm px-4 py-2 rounded-full mb-8 border border-primary/20">
-              <Sparkles className="w-4 h-4 text-primary" />
-              <span className="text-sm font-semibold text-primary">Bar Quality. Zero Proof.</span>
+            <div className="inline-flex items-center gap-2 bg-white/20 backdrop-blur-md px-4 py-2 rounded-full mb-6 border border-white/30">
+              <Sparkles className="w-4 h-4 text-yellow-300" />
+              <span className="text-sm font-semibold text-white">0% Alcohol. Bar Quality. Made in India.</span>
             </div>
             
-            <h1 className="text-5xl md:text-7xl lg:text-8xl font-black leading-tight tracking-tight mb-6">
-              <span className="block text-foreground">Bar-quality mocktails,</span>
-              <span className="text-gradient">anytime.</span>
+            <h1 className="text-5xl md:text-7xl lg:text-8xl font-black leading-tight tracking-tight mb-6 text-white drop-shadow-lg">
+              CLINK
             </h1>
+            
+            <p className="text-xl md:text-2xl lg:text-3xl font-medium text-white/90 max-w-3xl mx-auto mb-10 drop-shadow-md">
+              Now have your favourite mocktails, on the go without hitting the cafe or bar
+            </p>
           </motion.div>
-
-          <motion.p 
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.4, duration: 0.8 }}
-            className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-10"
-          >
-            Celebrate everyday moments without alcohol, excess sugar, or the bar hassle.
-          </motion.p>
 
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
@@ -56,34 +47,42 @@ export default function Home() {
             <Link href="/interest">
               <button 
                 data-testid="button-join-list"
-                className="px-10 py-5 bg-primary text-white text-xl font-bold rounded-full hover:bg-primary/90 transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-0.5"
+                className="px-10 py-5 bg-gradient-to-r from-coral-500 to-orange-500 text-white text-xl font-bold rounded-full hover:from-coral-600 hover:to-orange-600 transition-all duration-300 shadow-xl hover:shadow-2xl hover:-translate-y-1"
               >
                 Join the CLINK List
               </button>
             </Link>
           </motion.div>
-
-          {/* Hero Can Display */}
-          <motion.div 
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.8, duration: 0.6 }}
-            className="mt-14 flex justify-center gap-4 md:gap-8"
-          >
-            {FLAVOR_IMAGES.map((img, i) => (
-              <motion.img 
-                key={i}
-                src={img}
-                alt={`CLINK Mocktail ${i + 1}`}
-                className="w-20 h-20 md:w-36 md:h-36 object-contain can-shadow"
-                initial={{ y: 20, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                transition={{ delay: 0.9 + i * 0.1 }}
-              />
-            ))}
-          </motion.div>
         </div>
       </header>
+
+      {/* Featured Image Section */}
+      <section className="py-16 bg-gradient-to-b from-teal-50 to-white">
+        <div className="container mx-auto px-4">
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-center mb-12"
+          >
+            <h2 className="text-3xl md:text-4xl font-black text-foreground mb-4">A Lot Like a Cafe-Made</h2>
+            <p className="text-lg text-muted-foreground">Bar quality. Zero proof.</p>
+          </motion.div>
+          
+          <motion.div 
+            initial={{ opacity: 0, scale: 0.95 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            className="relative rounded-3xl overflow-hidden shadow-2xl max-w-4xl mx-auto"
+          >
+            <img 
+              src="/images/hero-cafe-made.png" 
+              alt="CLINK Cafe Made" 
+              className="w-full h-auto"
+            />
+          </motion.div>
+        </div>
+      </section>
 
       {/* Value Blocks */}
       <section className="py-20 bg-white/50">
