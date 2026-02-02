@@ -82,11 +82,26 @@ export default function Interest() {
 
   const mutation = useMutation({
     mutationFn: async (data: FormData) => {
-      const response = await apiRequest("POST", "/api/interests", data);
-      return response.json();
+      const payload = {
+        ...data,
+        timestamp: new Date().toISOString(),
+      };
+      
+      const response = await fetch("https://clinkmocktails.app.n8n.cloud/webhook/Replit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      
+      if (!response.ok) {
+        throw new Error("Failed to submit form");
+      }
+      
+      return response.json().catch(() => ({}));
     },
     onSuccess: () => {
       setSubmitted(true);
+      form.reset();
     },
     onError: (error) => {
       toast({
