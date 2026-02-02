@@ -1,0 +1,65 @@
+Build a simple, clean D2C website for an alcohol-free BYOB mocktail brand called “CLINK”.
+
+Brand name: CLINK
+
+Problem statement:
+Bar-quality drinks are expensive, time-consuming, and alcohol-heavy, making everyday celebrations inconvenient.
+Target user:
+Urban Gen Z and millennials (21–35), health-conscious, social, hosts and sober-curious consumers.
+Value proposition:
+Bar-quality, low-sugar, alcohol-free mocktails in ready-to-drink cans — chill, pour, and enjoy.
+Tone:
+Premium × Playful
+--------------------------------
+PAGES TO BUILD
+--------------------------------
+1. HOME PAGE (/)
+Hero section:
+Headline: “Bar-quality mocktails, anytime.”
+Subtext: “Celebrate everyday moments without alcohol, excess sugar, or the bar hassle.”
+Primary CTA button: “Join the CLINK List” → routes to /interest
+
+Value blocks (short bullets):
+- Bar-inspired flavours
+- Low sugar, alcohol-free
+- Ready to pour
+- Perfect for everyday moments
+
+--------------------------------
+
+2. OFFER PAGE (/offer)
+Content:
+- Short intro about ready-to-drink mocktails in 250ml cans
+- Use cases: house parties, weekday wind-downs, hosting, gifting
+- Product highlights:
+  • Bar-quality taste
+  • Low sugar
+  • Alcohol-free
+  • Sleek recyclable cans
+CTA button: “Register Your Interest” → /interest
+
+--------------------------------
+
+3. INTEREST FORM PAGE (/interest)
+Form fields (required):
+Basic:
+- Name (text)
+- Email (email)
+- Phone (number)
+
+Purchase intent:
+- SKU Interest (multi-select): Single cans, Party pack, Mixed pack, Gifting pack
+- Quantity (dropdown): 1–2, 4–6, 8–12, 12+
+- Budget range (dropdown): ₹80–100, ₹100–120, ₹120+
+- Timeline (dropdown): Immediately, Within 1 week, Within 1 month, Just exploring
+- Location (text)
+- Key requirements (textarea)
+- Biggest concerns (multi-select): Taste, Price, Sugar, Availability, Ingredients, Shelf life
+
+On submit:
+- Validate required fields
+- Save data to database with timestamp
+- Show success message:
+  “Thanks for your interest! We’ll reach out soon with early access and updates.”
+
+

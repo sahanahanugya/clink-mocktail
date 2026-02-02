@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import type { Server } from "http";
 import { storage } from "./storage";
-import { api } from "@shared/routes";
+import { insertInterestSchema } from "@shared/schema";
 import { z } from "zod";
 
 export async function registerRoutes(
@@ -9,11 +9,11 @@ export async function registerRoutes(
   app: Express
 ): Promise<Server> {
   
-  app.post(api.subscribers.create.path, async (req, res) => {
+  app.post("/api/interests", async (req, res) => {
     try {
-      const input = api.subscribers.create.input.parse(req.body);
-      const subscriber = await storage.createSubscriber(input);
-      res.status(201).json(subscriber);
+      const input = insertInterestSchema.parse(req.body);
+      const interest = await storage.createInterest(input);
+      res.status(201).json(interest);
     } catch (err) {
       if (err instanceof z.ZodError) {
         return res.status(400).json({

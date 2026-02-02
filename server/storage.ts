@@ -1,22 +1,32 @@
 import { db } from "./db";
 import {
   subscribers,
+  interests,
   type InsertSubscriber,
-  type Subscriber
+  type Subscriber,
+  type InsertInterest,
+  type Interest
 } from "@shared/schema";
-import { eq } from "drizzle-orm";
 
 export interface IStorage {
   createSubscriber(subscriber: InsertSubscriber): Promise<Subscriber>;
+  createInterest(interest: InsertInterest): Promise<Interest>;
 }
 
 export class DatabaseStorage implements IStorage {
   async createSubscriber(insertSubscriber: InsertSubscriber): Promise<Subscriber> {
     const [subscriber] = await db.insert(subscribers)
       .values(insertSubscriber)
-      .onConflictDoNothing() // Simple handling for duplicates
+      .onConflictDoNothing()
       .returning();
     return subscriber;
+  }
+
+  async createInterest(insertInterest: InsertInterest): Promise<Interest> {
+    const [interest] = await db.insert(interests)
+      .values(insertInterest)
+      .returning();
+    return interest;
   }
 }
 
