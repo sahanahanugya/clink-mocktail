@@ -1,37 +1,35 @@
 import { motion } from "framer-motion";
 
 export function Marquee() {
+  const items = [
+    "0% ALCOHOL",
+    "BAR QUALITY",
+    "SERVE CHILLED",
+    "MADE IN INDIA",
+  ];
+
   return (
-    <div className="bg-white text-black py-3 overflow-hidden border-b-4 border-primary relative z-50">
+    <div className="bg-foreground text-white py-3 overflow-hidden relative z-50">
       <div className="flex whitespace-nowrap">
         <motion.div
-          className="flex gap-8 items-center"
+          className="flex items-center"
           animate={{ x: "-50%" }}
           transition={{
             repeat: Infinity,
             ease: "linear",
-            duration: 20,
+            duration: 15,
           }}
         >
-          {/* Repeat content enough times to fill screen + buffer */}
-          {[...Array(10)].map((_, i) => (
-            <div key={i} className="flex items-center gap-8">
-              <span className="text-sm font-black tracking-widest uppercase font-mono">
-                0% Alcohol
-              </span>
-              <span className="w-2 h-2 bg-primary rounded-full" />
-              <span className="text-sm font-black tracking-widest uppercase font-mono">
-                Bar Quality
-              </span>
-              <span className="w-2 h-2 bg-primary rounded-full" />
-              <span className="text-sm font-black tracking-widest uppercase font-mono">
-                Serve Chilled
-              </span>
-              <span className="w-2 h-2 bg-primary rounded-full" />
-              <span className="text-sm font-black tracking-widest uppercase font-mono">
-                Made in India
-              </span>
-              <span className="w-2 h-2 bg-primary rounded-full" />
+          {[...Array(12)].map((_, i) => (
+            <div key={i} className="flex items-center">
+              {items.map((item, j) => (
+                <div key={`${i}-${j}`} className="flex items-center">
+                  <span className="text-sm font-bold tracking-widest uppercase px-6">
+                    {item}
+                  </span>
+                  <span className="w-2 h-2 bg-primary rounded-full mx-2" />
+                </div>
+              ))}
             </div>
           ))}
         </motion.div>

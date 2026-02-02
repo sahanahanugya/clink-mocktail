@@ -1,51 +1,45 @@
 import { Marquee } from "@/components/Marquee";
 import { ProductCard } from "@/components/ProductCard";
-import { Newsletter } from "@/components/Newsletter";
+import { LeadForm } from "@/components/LeadForm";
 import { motion } from "framer-motion";
+import { Sparkles, Leaf, MapPin, Droplets } from "lucide-react";
 
-// --- Data ---
 const FLAVORS = [
   {
     id: "pina-colada",
     name: "Piña Colada",
-    color: "#FCD34D", // Yellow
-    accentColor: "#FCD34D",
-    description: "Creamy coconut meets zesty pineapple. A tropical vacation in a can.",
+    color: "#FCD34D",
+    accentColor: "#F59E0B",
+    description: "Creamy coconut meets zesty pineapple. A tropical vacation in every sip.",
+    image: "/images/pina-colada.png",
+    bgGradient: "from-yellow-100 to-amber-50",
   },
   {
     id: "virgin-mojito",
     name: "Virgin Mojito",
-    color: "#4ADE80", // Green
-    accentColor: "#4ADE80",
+    color: "#4ADE80",
+    accentColor: "#22C55E",
     description: "Zesty lime, fresh mint, and sparkling soda. The ultimate refresher.",
+    image: "/images/virgin-mojito.png",
+    bgGradient: "from-green-100 to-emerald-50",
   },
   {
     id: "blue-lagoon",
     name: "Blue Lagoon",
-    color: "#38BDF8", // Blue
-    accentColor: "#38BDF8",
+    color: "#38BDF8",
+    accentColor: "#0EA5E9",
     description: "A citrusy blend with a splash of blue curacao flavor. Electric energy.",
+    image: "/images/blue-lagoon.png",
+    bgGradient: "from-cyan-100 to-sky-50",
   },
   {
     id: "watermelon-fizz",
     name: "Watermelon Fizz",
-    color: "#F43F5E", // Pink/Red
-    accentColor: "#F43F5E",
+    color: "#F43F5E",
+    accentColor: "#E11D48",
     description: "Juicy watermelon with a sparkling twist. Sweet, crisp, and addictive.",
-  },
-  {
-    id: "spiced-sangria",
-    name: "Spiced Sangria",
-    color: "#9333EA", // Purple/Wine
-    accentColor: "#9333EA",
-    description: "Rich grape notes infused with warming spices and fresh fruit essence.",
-  },
-  {
-    id: "classic-margarita",
-    name: "Classic Margarita",
-    color: "#A3E635", // Lime
-    accentColor: "#A3E635",
-    description: "Tart lime, a pinch of salt, and agave sweetness. Bold and authentic.",
+    image: "/images/watermelon-fizz.png",
+    bgGradient: "from-pink-100 to-rose-50",
   },
 ];
 
@@ -55,22 +49,27 @@ export default function Home() {
       <Marquee />
 
       {/* Hero Section */}
-      <header className="relative min-h-[90vh] flex flex-col items-center justify-center overflow-hidden border-b border-white/10">
-        {/* Background Elements */}
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-primary/10 via-background to-background z-0" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-primary/5 rounded-full blur-[120px] pointer-events-none" />
+      <header className="relative min-h-[85vh] flex flex-col items-center justify-center overflow-hidden">
+        {/* Tropical Background */}
+        <div className="absolute inset-0 tropical-gradient opacity-60" />
+        <div className="absolute top-20 left-10 w-72 h-72 bg-yellow-300/30 rounded-full blur-[80px]" />
+        <div className="absolute bottom-20 right-10 w-96 h-96 bg-cyan-300/30 rounded-full blur-[100px]" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-orange-300/20 rounded-full blur-[120px]" />
 
         <div className="container relative z-10 px-4 text-center">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
           >
-            <h1 className="text-7xl md:text-[10rem] font-black leading-[0.9] tracking-tighter uppercase mb-6 mix-blend-screen">
-              Raise The <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-orange-400">
-                Bar
-              </span>
+            <div className="inline-flex items-center gap-2 bg-white/80 backdrop-blur-sm px-4 py-2 rounded-full mb-8 border border-primary/20">
+              <Sparkles className="w-4 h-4 text-primary" />
+              <span className="text-sm font-semibold text-primary">Bar Quality. Zero Proof.</span>
+            </div>
+            
+            <h1 className="text-6xl md:text-8xl lg:text-9xl font-black leading-tight tracking-tight mb-6">
+              <span className="block text-foreground">Raise Your </span>
+              <span className="text-gradient">Glass</span>
             </h1>
           </motion.div>
 
@@ -78,46 +77,71 @@ export default function Home() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.4, duration: 0.8 }}
-            className="text-xl md:text-2xl text-muted-foreground font-mono max-w-2xl mx-auto mb-12 uppercase tracking-wide"
+            className="text-lg md:text-xl text-muted-foreground max-w-xl mx-auto mb-10"
           >
-            Premium Non-Alcoholic Cocktails crafted for the bold.
+            Premium non-alcoholic mocktails crafted with real ingredients. 
+            All the taste, none of the buzz.
           </motion.p>
 
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.6 }}
-            className="flex flex-col md:flex-row gap-6 justify-center"
+            className="flex flex-col sm:flex-row gap-4 justify-center"
           >
             <button 
-              className="px-8 py-4 bg-primary text-white text-lg font-black uppercase tracking-wider hover:bg-white hover:text-black transition-all duration-300 shadow-[4px_4px_0px_0px_rgba(255,255,255,1)] hover:shadow-none hover:translate-x-[2px] hover:translate-y-[2px]"
+              data-testid="button-shop-now"
+              className="px-8 py-4 bg-primary text-white text-lg font-bold rounded-full hover:bg-primary/90 transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-0.5"
               onClick={() => document.getElementById('shop')?.scrollIntoView({ behavior: 'smooth' })}
             >
               Shop All Flavors
             </button>
-            <button className="px-8 py-4 bg-transparent border-2 border-white/20 text-white text-lg font-black uppercase tracking-wider hover:border-white transition-all duration-300">
+            <button 
+              data-testid="button-learn-more"
+              className="px-8 py-4 bg-white/80 backdrop-blur-sm text-foreground text-lg font-bold rounded-full border-2 border-foreground/10 hover:border-primary/30 transition-all duration-300"
+            >
               Our Story
             </button>
+          </motion.div>
+
+          {/* Hero Can Display */}
+          <motion.div 
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ delay: 0.8, duration: 0.6 }}
+            className="mt-12 flex justify-center gap-4 md:gap-8"
+          >
+            {FLAVORS.slice(0, 4).map((flavor, i) => (
+              <motion.img 
+                key={flavor.id}
+                src={flavor.image}
+                alt={flavor.name}
+                className="w-20 h-20 md:w-32 md:h-32 object-contain can-shadow"
+                initial={{ y: 20, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                transition={{ delay: 0.9 + i * 0.1 }}
+              />
+            ))}
           </motion.div>
         </div>
       </header>
 
       {/* Bundle Banner */}
-      <section className="bg-gradient-to-r from-primary to-orange-600 py-12 relative overflow-hidden">
-        {/* Decorative pattern */}
-        <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'radial-gradient(circle, #fff 1px, transparent 1px)', backgroundSize: '20px 20px' }} />
+      <section className="bg-gradient-to-r from-primary via-orange-400 to-amber-400 py-8 md:py-10 relative overflow-hidden">
+        <div className="absolute inset-0 opacity-20" style={{ backgroundImage: 'radial-gradient(circle, #fff 1px, transparent 1px)', backgroundSize: '16px 16px' }} />
         
-        <div className="container mx-auto px-4 relative z-10 flex flex-col md:flex-row items-center justify-between gap-8">
+        <div className="container mx-auto px-4 relative z-10 flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="text-center md:text-left">
-            <h2 className="text-4xl md:text-5xl font-black text-white uppercase italic mb-2">
-              Bundle & Save Big!
+            <h2 className="text-2xl md:text-4xl font-black text-white mb-1">
+              Bundle & Save!
             </h2>
-            <p className="text-white/90 font-mono text-lg">
-              Get the Party Pack (6 Cans) and save <span className="font-bold underline">₹65</span> instantly.
+            <p className="text-white/90 text-base md:text-lg">
+              Get the Party Pack (6 Cans) and save <span className="font-bold">&#8377;65</span> instantly.
             </p>
           </div>
           <button 
-            className="px-8 py-4 bg-black text-white text-xl font-black uppercase tracking-widest hover:scale-105 transition-transform shadow-2xl"
+            data-testid="button-get-6-pack"
+            className="px-6 py-3 bg-white text-primary text-lg font-bold rounded-full hover:bg-white/90 transition-all shadow-lg hover:shadow-xl hover:-translate-y-0.5"
             onClick={() => document.getElementById('shop')?.scrollIntoView({ behavior: 'smooth' })}
           >
             Get 6-Pack Now
@@ -126,60 +150,79 @@ export default function Home() {
       </section>
 
       {/* Product Grid */}
-      <section id="shop" className="py-32 container mx-auto px-4">
-        <div className="text-center mb-20">
-          <span className="text-primary font-mono text-sm tracking-widest uppercase mb-4 block">
-            Crafted for Taste
-          </span>
-          <h2 className="text-5xl md:text-6xl font-black uppercase mb-6">
-            Choose Your <span className="text-stroke text-transparent hover:text-white transition-colors duration-300">Vibe</span>
-          </h2>
-          <div className="h-1 w-24 bg-primary mx-auto" />
-        </div>
+      <section id="shop" className="py-20 md:py-28">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-16">
+            <span className="inline-block bg-primary/10 text-primary font-semibold text-sm px-4 py-1.5 rounded-full mb-4">
+              Our Collection
+            </span>
+            <h2 className="text-4xl md:text-5xl font-black mb-4">
+              Choose Your Flavor
+            </h2>
+            <p className="text-muted-foreground max-w-lg mx-auto">
+              Four signature mocktails crafted with premium ingredients. Each 250ml can delivers bar-quality taste.
+            </p>
+          </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {FLAVORS.map((flavor) => (
-            <ProductCard key={flavor.id} {...flavor} />
-          ))}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
+            {FLAVORS.map((flavor) => (
+              <ProductCard key={flavor.id} {...flavor} />
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* Why Choose Us */}
-      <section className="py-24 border-y border-white/10 bg-secondary/10">
+      {/* Features Section */}
+      <section className="py-20 bg-white/50">
         <div className="container mx-auto px-4">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-12 text-center">
-            <div className="space-y-4">
-              <div className="text-6xl mb-6">🍋</div>
-              <h3 className="text-2xl font-black uppercase">Real Fruit Juice</h3>
-              <p className="text-muted-foreground font-mono">No artificial junk. Just real ingredients for authentic taste.</p>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div className="text-center p-6">
+              <div className="w-16 h-16 bg-green-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                <Leaf className="w-8 h-8 text-green-600" />
+              </div>
+              <h3 className="text-xl font-bold mb-2">Real Ingredients</h3>
+              <p className="text-muted-foreground text-sm">No artificial flavors. Made with real fruit extracts.</p>
             </div>
-            <div className="space-y-4">
-              <div className="text-6xl mb-6">🧊</div>
-              <h3 className="text-2xl font-black uppercase">Low Calorie</h3>
-              <p className="text-muted-foreground font-mono">Enjoy the party without the guilt. Less sugar, more flavor.</p>
+            <div className="text-center p-6">
+              <div className="w-16 h-16 bg-blue-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                <Droplets className="w-8 h-8 text-blue-600" />
+              </div>
+              <h3 className="text-xl font-bold mb-2">0% Alcohol</h3>
+              <p className="text-muted-foreground text-sm">All the taste, none of the buzz. Perfect for everyone.</p>
             </div>
-            <div className="space-y-4">
-              <div className="text-6xl mb-6">🇮🇳</div>
-              <h3 className="text-2xl font-black uppercase">Made In India</h3>
-              <p className="text-muted-foreground font-mono">Proudly crafted and canned in India for the world.</p>
+            <div className="text-center p-6">
+              <div className="w-16 h-16 bg-amber-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                <Sparkles className="w-8 h-8 text-amber-600" />
+              </div>
+              <h3 className="text-xl font-bold mb-2">Low Calorie</h3>
+              <p className="text-muted-foreground text-sm">Enjoy guilt-free refreshment with less sugar.</p>
+            </div>
+            <div className="text-center p-6">
+              <div className="w-16 h-16 bg-rose-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                <MapPin className="w-8 h-8 text-rose-600" />
+              </div>
+              <h3 className="text-xl font-bold mb-2">Made in India</h3>
+              <p className="text-muted-foreground text-sm">Proudly crafted and canned in India.</p>
             </div>
           </div>
         </div>
       </section>
 
-      <Newsletter />
+      {/* Lead Generation Form */}
+      <LeadForm />
 
       {/* Footer */}
-      <footer className="py-12 bg-black border-t border-white/10">
-        <div className="container mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-6">
-          <div className="text-2xl font-black tracking-tighter">CLINK</div>
-          <div className="text-sm text-muted-foreground font-mono uppercase">
-            © {new Date().getFullYear()} Clink Mocktails. All rights reserved.
-          </div>
-          <div className="flex gap-6">
-             {/* Social placeholders */}
-             <a href="#" className="text-white hover:text-primary transition-colors font-bold uppercase text-sm">Insta</a>
-             <a href="#" className="text-white hover:text-primary transition-colors font-bold uppercase text-sm">Twitter</a>
+      <footer className="py-12 bg-foreground text-white">
+        <div className="container mx-auto px-4">
+          <div className="flex flex-col md:flex-row justify-between items-center gap-6">
+            <div className="text-3xl font-black tracking-tight">CLINK</div>
+            <div className="text-sm text-white/60">
+              &#169; {new Date().getFullYear()} Clink Mocktails. All rights reserved.
+            </div>
+            <div className="flex gap-6">
+              <a href="#" className="text-white/80 hover:text-white transition-colors font-semibold text-sm" data-testid="link-instagram">Instagram</a>
+              <a href="#" className="text-white/80 hover:text-white transition-colors font-semibold text-sm" data-testid="link-twitter">Twitter</a>
+            </div>
           </div>
         </div>
       </footer>
