@@ -12,11 +12,11 @@ export async function apiRequest(
   url: string,
   data?: unknown | undefined,
 ): Promise<Response> {
-  const res = await fetch("https://clinkmocktails.app.n8n.cloud/webhook/Replit", {
+  const res = await fetch(url, {
     method,
     headers: data ? { "Content-Type": "application/json" } : {},
     body: data ? JSON.stringify(data) : undefined,
-    
+    credentials: "include",
   });
 
   await throwIfResNotOk(res);
