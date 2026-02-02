@@ -47,7 +47,7 @@ export default function Home() {
             <Link href="/interest">
               <button 
                 data-testid="button-join-list"
-                className="px-10 py-5 bg-gradient-to-r from-coral-500 to-orange-500 text-white text-xl font-bold rounded-full hover:from-coral-600 hover:to-orange-600 transition-all duration-300 shadow-xl hover:shadow-2xl hover:-translate-y-1"
+                className="px-12 py-6 bg-yellow-400 text-gray-900 text-2xl font-black rounded-full hover:bg-yellow-300 transition-all duration-300 shadow-2xl hover:shadow-[0_0_40px_rgba(250,204,21,0.5)] hover:-translate-y-1 border-4 border-yellow-300"
               >
                 Join the CLINK List
               </button>
