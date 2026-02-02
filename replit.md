@@ -2,63 +2,78 @@
 
 ## Overview
 
-This is a full-stack beverage e-commerce/landing page application for a non-alcoholic cocktail brand. The project showcases premium mocktail products with a tropical beach theme, featuring email newsletter subscription functionality. Built as a monorepo with React frontend and Express backend, it uses PostgreSQL for data persistence.
+This is a full-stack D2C website for CLINK, a premium non-alcoholic mocktail brand. The site features a colorful tropical design with 3 pages: Home, Offer, and Interest form. Built as a monorepo with React frontend and Express backend, it uses PostgreSQL for lead generation data persistence.
 
 ## User Preferences
 
-Preferred communication style: Simple, everyday language.
+- Preferred communication style: Simple, everyday language
+- Brand name: CLINK (not Jimmy's)
+- Design: Colorful tropical theme inspired by drinkjimmys.com - NO black and white
+- Only 4 mocktail flavors with real can images
+- Indian Rupee (₹) pricing
+
+## Page Structure
+
+### 1. Home Page (/)
+- Hero: "Bar-quality mocktails, anytime." headline
+- CTA: "Join the CLINK List" → routes to /interest
+- Value blocks: Bar-inspired flavours, Low sugar alcohol-free, Ready to pour, Perfect for everyday moments
+- Footer with navigation to all pages
+
+### 2. Offer Page (/offer)
+- Info about 250ml ready-to-drink mocktails
+- Use cases: House parties, Weekday wind-downs, Hosting, Gifting
+- Product highlights: Bar-quality taste, Low sugar, Alcohol-free, Recyclable cans
+- CTA: "Register Your Interest" → /interest
+
+### 3. Interest Form Page (/interest)
+- Extended lead generation form with:
+  - Basic info: Name, Email, Phone
+  - Purchase intent: SKU Interest (multi-select), Quantity, Budget range, Timeline, Location
+  - Optional: Key requirements, Biggest concerns
+- Success message on submit
 
 ## System Architecture
 
 ### Frontend Architecture
 - **Framework**: React 18 with TypeScript
-- **Routing**: Wouter (lightweight React router)
+- **Routing**: Wouter (3 routes: /, /offer, /interest)
 - **State Management**: TanStack React Query for server state
 - **Styling**: Tailwind CSS with custom tropical/beach color theme
 - **UI Components**: shadcn/ui component library (Radix UI primitives)
 - **Animations**: Framer Motion for complex animations and marquee effects
 - **Form Handling**: React Hook Form with Zod validation
-- **Build Tool**: Vite with path aliases (`@/` for client src, `@shared/` for shared code)
 
 ### Backend Architecture
 - **Framework**: Express 5 on Node.js
 - **Language**: TypeScript with ES modules
-- **API Pattern**: REST endpoints defined in `shared/routes.ts` with Zod schemas for type-safe request/response validation
+- **API Pattern**: REST endpoint POST /api/interests
 - **Database ORM**: Drizzle ORM with PostgreSQL dialect
-- **Build**: esbuild for production bundling with selective dependency bundling for cold start optimization
-
-### Shared Code Pattern
-- `shared/schema.ts`: Drizzle table definitions and Zod insert schemas
-- `shared/routes.ts`: API route definitions with input/output type schemas
-- Both frontend and backend import from shared directory for type consistency
 
 ### Data Storage
 - **Database**: PostgreSQL (required via `DATABASE_URL` environment variable)
 - **Schema Management**: Drizzle Kit for migrations (`npm run db:push`)
-- **Current Tables**: `subscribers` (id, email, createdAt)
+- **Tables**: 
+  - `subscribers` (id, email, createdAt) - legacy
+  - `interests` (id, name, email, phone, skuInterest[], quantity, budgetRange, timeline, location, requirements, concerns[], createdAt)
 
-### Development vs Production
-- Development: Vite dev server with HMR, served through Express middleware
-- Production: Static files built to `dist/public`, served by Express static middleware
+### Assets
+- Mocktail can images stored in `client/public/images/`:
+  - pina-colada.png
+  - virgin-mojito.png
+  - blue-lagoon.png
+  - watermelon-fizz.png
 
 ## External Dependencies
-
-### Database
-- PostgreSQL database (connection via `DATABASE_URL` environment variable)
-- Drizzle ORM for database operations
-- connect-pg-simple for session storage capability
 
 ### Frontend Libraries
 - @tanstack/react-query for data fetching
 - framer-motion for animations
 - Full shadcn/ui component suite (Radix UI based)
-- react-day-picker for calendar functionality
-- embla-carousel-react for carousels
-- recharts for charts (via shadcn chart component)
+- lucide-react for icons
 
 ### Build & Development
 - Vite with React plugin
-- Replit-specific plugins (@replit/vite-plugin-runtime-error-modal, cartographer, dev-banner)
 - esbuild for server bundling
 - TypeScript with strict mode
 
