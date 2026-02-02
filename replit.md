@@ -15,22 +15,27 @@ This is a full-stack D2C website for CLINK, a premium non-alcoholic mocktail bra
 ## Page Structure
 
 ### 1. Home Page (/)
-- Hero: "Bar-quality mocktails, anytime." headline
+- Hero: Full-screen image (hero-party-starter.png) with "CLINK" brand name and headline "Now have your favourite mocktails, on the go without hitting the cafe or bar"
 - CTA: "Join the CLINK List" → routes to /interest
+- Featured section: "A Lot Like a Cafe-Made" with hero-cafe-made.png
 - Value blocks: Bar-inspired flavours, Low sugar alcohol-free, Ready to pour, Perfect for everyday moments
 - Footer with navigation to all pages
 
 ### 2. Offer Page (/offer)
-- Info about 250ml ready-to-drink mocktails
+- Hero: Full-screen image (hero-friends.png) with "250ml cans" headline
+- Featured product: Blue Lagoon with beach image
+- Flavor gallery: Spiced Ginger, Berry & Pina Colada lifestyle images
 - Use cases: House parties, Weekday wind-downs, Hosting, Gifting
 - Product highlights: Bar-quality taste, Low sugar, Alcohol-free, Recyclable cans
 - CTA: "Register Your Interest" → /interest
 
 ### 3. Interest Form Page (/interest)
-- Extended lead generation form with:
+- Hero header with hero-cafe-made.png background
+- Extended lead generation form (LOCKED - DO NOT MODIFY):
   - Basic info: Name, Email, Phone
   - Purchase intent: SKU Interest (multi-select), Quantity, Budget range, Timeline, Location
   - Optional: Key requirements, Biggest concerns
+- Form submits directly to n8n webhook: https://clinkmocktails.app.n8n.cloud/webhook/Replit
 - Success message on submit
 
 ## System Architecture
